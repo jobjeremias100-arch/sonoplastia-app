@@ -28,6 +28,11 @@
     }
     body[data-oculta="1"] #cobertura { display: block; }
 
+    /* Em tela cheia o vídeo fica acima de tudo; por isso o próprio player é escondido
+       (visibility mantém o som tocando e vale também para o modo tela cheia) */
+    body[data-oculta="1"] #youtube-wrapper,
+    body[data-oculta="1"] #video-wrapper { visibility: hidden; }
+
     #projecao-container {
       position: fixed;
       inset: 0;
