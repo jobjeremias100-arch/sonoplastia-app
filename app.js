@@ -5,7 +5,7 @@
 
 import { db } from "./firebase-config.js";
 
-const APP_VERSAO = "20261212";
+const APP_VERSAO = "20261212b";
 console.log("Sonoplastia versão", APP_VERSAO);
 document.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("versao-app");
@@ -80,6 +80,7 @@ function iniciarOperador() {
   window.abrirProjecao          = abrirProjecao;
   window.pararTudo              = pararTudo;
   window.mostrarLogo            = mostrarLogo;
+  window.alternarImagem         = alternarImagem;
   window.adicionarYoutube       = adicionarYoutube;
   window.atualizarVolume        = atualizarVolume;
   window.colarLink              = colarLink;
@@ -116,6 +117,10 @@ function iniciarOperador() {
   onSnapshot(docConfig, (snap) => {
     if (!snap.exists()) return;
     const data = snap.data();
+
+    // Imagem da projeção oculta (só o som)?
+    _imagemOculta = !!data.ocultarImagem;
+    _atualizarBotaoImagem();
 
     // Atualiza modo
     _modoAtual = data.modo || "estendida";
@@ -194,6 +199,8 @@ function _escutarRoteiro() {
       countEl.textContent = `${itens.length} item${itens.length !== 1 ? "s" : ""}`;
 
       const tocando = itens.find((i) => i.status === "tocando");
+      const _ativo = itens.find((i) => i.status === "tocando" || i.status === "preparado");
+      _itemAtivoId = _ativo ? _ativo.id : null;
       if (tocando) {
         nowPlayEl.classList.remove("now-playing-idle");
         nowPlayEl.textContent = tocando.titulo;
@@ -551,6 +558,28 @@ async function salvarFavorito(itemId) {
   }
 }
 
+// Imagem da projeção: oculta/mostra sem parar o som
+let _imagemOculta = false;
+let _itemAtivoId  = null;
+
+function _atualizarBotaoImagem() {
+  const btn = document.getElementById("btn-imagem");
+  const txt = document.getElementById("btn-imagem-txt");
+  if (!btn || !txt) return;
+  btn.classList.toggle("ativo", _imagemOculta);
+  txt.textContent = _imagemOculta ? "Imagem oculta — tocar para mostrar" : "Ocultar imagem (só o som)";
+}
+
+async function alternarImagem() {
+  try {
+    await setDoc(doc(db, COLECAO_CONFIG, "app"), { ocultarImagem: !_imagemOculta }, { merge: true });
+    showToast(!_imagemOculta ? "Imagem oculta: o som continua." : "Imagem visível na projeção.", "info");
+  } catch (e) {
+    console.error(e);
+    showToast("Erro ao alterar a imagem da projeção.", "error");
+  }
+}
+
 // Tela preta: para tudo e deixa a projeção totalmente preta
 async function pararTudo() { return _pararEMostrar("preta"); }
 
@@ -567,7 +596,7 @@ async function _pararEMostrar(tela) {
       }
     });
     await batch.commit();
-    await setDoc(doc(db, COLECAO_CONFIG, "app"), { tela }, { merge: true });
+    await setDoc(doc(db, COLECAO_CONFIG, "app"), { tela, ocultarImagem: false }, { merge: true });
     showToast(tela === "logo" ? "Projetor mostrando a logo da igreja." : "Tela do projetor preta.", "info");
   } catch (e) {
     console.error(e);
@@ -660,6 +689,10 @@ async function atualizarVolume(valor) {
 }
 
 async function _pararTodosExceto(exceptId) {
+  // Ao iniciar OUTRO item, a imagem volta a aparecer (a próxima música pode ter letra)
+  if (_imagemOculta && exceptId !== _itemAtivoId) {
+    setDoc(doc(db, COLECAO_CONFIG, "app"), { ocultarImagem: false }, { merge: true }).catch(() => {});
+  }
   const snapshot = await getDocs(roteiroQuery);
   const batch    = writeBatch(db);
   snapshot.forEach((d) => {
@@ -1022,6 +1055,7 @@ function iniciarProjecao() {
     if (!snap.exists()) return;
     // Tela de espera: "logo" (padrão) ou "preta"
     document.body.dataset.tela = snap.data().tela === "preta" ? "preta" : "logo";
+    document.body.dataset.oculta = snap.data().ocultarImagem ? "1" : "0";
     const vol = snap.data().volume !== undefined ? snap.data().volume / 100 : 1;
 
     // Aplica no YouTube

@@ -13,8 +13,20 @@
       height: 100%;
       background: #000;
       overflow: hidden;
-      cursor: none;
     }
+
+    /* Mouse: aparece ao mexer e some depois de 3 s parado */
+    body.sem-mouse, body.sem-mouse * { cursor: none !important; }
+
+    /* Projeção "desligada": cobre tudo de preto, o som continua */
+    #cobertura {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #000;
+    }
+    body[data-oculta="1"] #cobertura { display: block; }
 
     #projecao-container {
       position: fixed;
@@ -119,6 +131,7 @@
   <div id="projecao-container">
 
     <div id="fundo-igreja"></div>
+    <div id="cobertura"></div>
 
     <div id="youtube-wrapper">
       <div id="youtube-player"></div>
@@ -138,6 +151,18 @@
 
   </div>
 
+  <script>
+    // Esconde o mouse depois de 3 s sem mexer
+    (function () {
+      var t;
+      function esconder() { document.body.classList.add("sem-mouse"); }
+      function mostrar() { document.body.classList.remove("sem-mouse"); clearTimeout(t); t = setTimeout(esconder, 3000); }
+      document.addEventListener("mousemove", mostrar);
+      document.addEventListener("mousedown", mostrar);
+      document.addEventListener("DOMContentLoaded", function () { t = setTimeout(esconder, 3000); });
+    })();
+  </script>
+
   <!-- Verificação de sala -->
   <script>
     if (!localStorage.getItem("sonoplastia_sala")) {
@@ -146,7 +171,7 @@
   </script>
 
   <!-- Script de escuta do Firebase e controle dos players -->
-  <script type="module" src="app.js?v=20261212"></script>
+  <script type="module" src="app.js?v=20261212b"></script>
 
 </body>
 </html>

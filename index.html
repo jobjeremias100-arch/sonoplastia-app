@@ -285,6 +285,12 @@
       border-color: var(--amber); color: var(--amber); background: var(--amber-dim);
     }
     .acao-convocar:hover { background: var(--amber); color: #000; }
+    .acao-imagem {
+      grid-column: 1 / -1; flex-direction: row; gap: 10px; min-height: 52px;
+      border-color: var(--border-glow); color: var(--text-primary);
+    }
+    .acao-imagem:hover { background: var(--bg-card-alt); }
+    .acao-imagem.ativo { border-color: var(--green); color: var(--green); background: var(--green-dim); }
     .acoes-sep { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 2px 0; }
     .btn-xs { padding: 4px 9px;  font-size: 10px; }
 
@@ -1077,6 +1083,9 @@
             <button class="acao-btn acao-logo" id="btn-logo" onclick="mostrarLogo()">
               <span class="ic">✝</span>Logo da igreja
             </button>
+            <button class="acao-btn acao-imagem" id="btn-imagem" onclick="alternarImagem()">
+              <span class="ic">🙈</span><span id="btn-imagem-txt">Ocultar imagem (só o som)</span>
+            </button>
             <div class="acoes-sep"></div>
             <button class="acao-btn acao-convocar" onclick="abrirConvocacao()">
               <span class="ic">📋</span>Convocar equipe de louvor
@@ -1230,7 +1239,7 @@
   <div id="toast-container"></div>
 
   <!-- Módulo principal da aplicação -->
-  <script type="module" src="app.js?v=20261212"></script>
+  <script type="module" src="app.js?v=20261212b"></script>
 
 </body>
 </html>
