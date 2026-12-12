@@ -258,6 +258,34 @@
     .btn-danger:hover { background: var(--red-glow); }
 
     .btn-sm { padding: 5px 11px; font-size: 10px; }
+
+    /* Ações rápidas: botões grandes, fáceis de tocar no celular */
+    .acoes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .acao-btn {
+      min-height: 62px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; padding: 8px;
+      font-family: var(--font-display);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      text-align: center; cursor: pointer; transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .acao-btn .ic { font-size: 20px; line-height: 1; }
+    .acao-btn:active { transform: scale(0.97); }
+    .acao-preta { border-color: var(--red); color: var(--red); background: rgba(240,74,90,0.07); }
+    .acao-preta:hover { background: var(--red-glow); }
+    .acao-logo { border-color: var(--accent); color: #cfc8ff; background: var(--accent-dim); }
+    .acao-logo:hover { background: var(--accent); color: #fff; }
+    .acao-convocar {
+      grid-column: 1 / -1; flex-direction: row; gap: 10px; min-height: 56px;
+      border-color: var(--amber); color: var(--amber); background: var(--amber-dim);
+    }
+    .acao-convocar:hover { background: var(--amber); color: #000; }
+    .acoes-sep { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 2px 0; }
     .btn-xs { padding: 4px 9px;  font-size: 10px; }
 
     /* =========================================================
@@ -966,6 +994,7 @@
           <div class="brand-title">Sonoplastia</div>
           <div class="brand-subtitle">Painel do Operador</div>
           <div id="sala-nome-display" style="font-size:10px; color:var(--accent); letter-spacing:0.08em; margin-top:1px;">—</div>
+          <div id="versao-app" style="font-size:9px; color:#6a6a88; margin-top:1px;">carregando…</div>
         </div>
       </div>
 
@@ -1041,12 +1070,16 @@
         <!-- Ações rápidas -->
         <div class="side-section">
           <div class="side-section-title">⚡ Ações Rápidas</div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn btn-danger btn-sm" id="btn-parar-tudo" onclick="pararTudo()">
-              ⏹ &nbsp;Parar Tudo / Tela Preta
+          <div class="acoes-grid">
+            <button class="acao-btn acao-preta" id="btn-parar-tudo" onclick="pararTudo()">
+              <span class="ic">⬛</span>Tela preta
             </button>
-            <button class="btn btn-amber btn-sm" onclick="abrirConvocacao()">
-              📋 &nbsp;Convocar Equipe de Louvor
+            <button class="acao-btn acao-logo" id="btn-logo" onclick="mostrarLogo()">
+              <span class="ic">✝</span>Logo da igreja
+            </button>
+            <div class="acoes-sep"></div>
+            <button class="acao-btn acao-convocar" onclick="abrirConvocacao()">
+              <span class="ic">📋</span>Convocar equipe de louvor
             </button>
           </div>
         </div>
@@ -1197,7 +1230,7 @@
   <div id="toast-container"></div>
 
   <!-- Módulo principal da aplicação -->
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=20261212"></script>
 
 </body>
 </html>

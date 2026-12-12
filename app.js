@@ -5,6 +5,13 @@
 
 import { db } from "./firebase-config.js";
 
+const APP_VERSAO = "20261212";
+console.log("Sonoplastia versão", APP_VERSAO);
+document.addEventListener("DOMContentLoaded", () => {
+  const el = document.getElementById("versao-app");
+  if (el) el.textContent = "v" + APP_VERSAO;
+});
+
 import {
   collection,
   query,
@@ -33,7 +40,7 @@ const COLECAO_FAVORITOS = `salas/${_codigoSala}/favoritos`;
 const COLECAO_CONFIG    = `salas/${_codigoSala}/config`;
 
 // ⚠️ Substitua pelo valor da sua chave da YouTube Data API v3
-const YOUTUBE_API_KEY = "AIzaSyCEiaokNZ4R3DWeuaxXaJ5Ia5x8jqgrzgk";
+const YOUTUBE_API_KEY = "COLE_SUA_CHAVE_AQUI";
 
 /** Bloqueia re-renderização durante drag-and-drop */
 let _arrastando = false;
@@ -72,6 +79,7 @@ let _modoAtual = "estendida";
 function iniciarOperador() {
   window.abrirProjecao          = abrirProjecao;
   window.pararTudo              = pararTudo;
+  window.mostrarLogo            = mostrarLogo;
   window.adicionarYoutube       = adicionarYoutube;
   window.atualizarVolume        = atualizarVolume;
   window.colarLink              = colarLink;
@@ -543,7 +551,13 @@ async function salvarFavorito(itemId) {
   }
 }
 
-async function pararTudo() {
+// Tela preta: para tudo e deixa a projeção totalmente preta
+async function pararTudo() { return _pararEMostrar("preta"); }
+
+// Logo: para tudo e mostra a imagem da igreja na projeção
+async function mostrarLogo() { return _pararEMostrar("logo"); }
+
+async function _pararEMostrar(tela) {
   try {
     const snapshot = await getDocs(roteiroQuery);
     const batch    = writeBatch(db);
@@ -553,7 +567,8 @@ async function pararTudo() {
       }
     });
     await batch.commit();
-    showToast("Tela do projetor limpa (tela preta).", "info");
+    await setDoc(doc(db, COLECAO_CONFIG, "app"), { tela }, { merge: true });
+    showToast(tela === "logo" ? "Projetor mostrando a logo da igreja." : "Tela do projetor preta.", "info");
   } catch (e) {
     console.error(e);
     showToast("Erro ao parar tudo.", "error");
@@ -1005,6 +1020,8 @@ function iniciarProjecao() {
   const docConfigProjecao = doc(db, COLECAO_CONFIG, "app");
   onSnapshot(docConfigProjecao, (snap) => {
     if (!snap.exists()) return;
+    // Tela de espera: "logo" (padrão) ou "preta"
+    document.body.dataset.tela = snap.data().tela === "preta" ? "preta" : "logo";
     const vol = snap.data().volume !== undefined ? snap.data().volume / 100 : 1;
 
     // Aplica no YouTube
