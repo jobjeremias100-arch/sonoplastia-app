@@ -1,8 +1,10 @@
 {
+  "id": "/sonoplastia-app/",
   "name": "Sonoplastia — Painel do Operador",
   "short_name": "Sonoplastia",
   "description": "Controle de mídias para sonoplastia da igreja",
-  "start_url": "/sonoplastia-app/",
+  "start_url": "/sonoplastia-app/index.html",
+  "scope": "/sonoplastia-app/",
   "display": "standalone",
   "background_color": "#09090f",
   "theme_color": "#09090f",
