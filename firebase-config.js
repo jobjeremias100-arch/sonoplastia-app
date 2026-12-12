@@ -17,12 +17,12 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-aut
 // 4. Copie e cole o objeto firebaseConfig abaixo
 // =============================================================================
 const firebaseConfig = {
-  apiKey:            "COLE_SUA_API_KEY_AQUI",
-  authDomain:        "COLE_SEU_AUTH_DOMAIN_AQUI",
-  projectId:         "COLE_SEU_PROJECT_ID_AQUI",
-  storageBucket:     "COLE_SEU_STORAGE_BUCKET_AQUI",
-  messagingSenderId: "COLE_SEU_MESSAGING_SENDER_ID_AQUI",
-  appId:             "COLE_SEU_APP_ID_AQUI",
+  apiKey: "AIzaSyBhuS2gRNXor-uzXXMrwFVipKdoHRoLX6c",
+  authDomain: "sonoplastia-igreja-f1fc0.firebaseapp.com",
+  projectId: "sonoplastia-igreja-f1fc0",
+  storageBucket: "sonoplastia-igreja-f1fc0.firebasestorage.app",
+  messagingSenderId: "586681648391",
+  appId: "1:586681648391:web:98b87797ed468f801df1a2"
 };
 // =============================================================================
 
