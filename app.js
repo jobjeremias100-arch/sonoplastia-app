@@ -636,7 +636,7 @@ async function _buscarTituloYoutube(videoId) {
 // Abre o YouTube no navegador (sem popup bloqueado)
 // ---------------------------------------------------------------------------
 function abrirYoutube() {
-  window.location.href = "https://www.youtube.com";
+  window.open("https://www.youtube.com", "_blank", "noopener");
 }
 
 // ---------------------------------------------------------------------------
