@@ -5,7 +5,7 @@
 
 import { db } from "./firebase-config.js";
 
-const APP_VERSAO = "20261213";
+const APP_VERSAO = "20261213b";
 console.log("Sonoplastia versão", APP_VERSAO);
 document.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("versao-app");
@@ -566,7 +566,7 @@ function _atualizarBotaoImagem() {
   const txt = document.getElementById("btn-imagem-txt");
   if (!btn || !txt) return;
   btn.classList.toggle("ativo", _imagemOculta);
-  txt.textContent = _imagemOculta ? "Imagem oculta — tocar para mostrar" : "Ocultar imagem (só o som)";
+  btn.setAttribute("aria-pressed", _imagemOculta ? "true" : "false");
 }
 
 async function alternarImagem() {
