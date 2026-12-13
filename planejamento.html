@@ -390,7 +390,7 @@
     // ── Busca título e canal do vídeo ──
     async function _buscarInfoYoutube(videoId) {
       try {
-        if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === "AIzaSyCEiaokNZ4R3DWeuaxXaJ5Ia5x8jqgrzgk") return null;
+        if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === "COLE_SUA_CHAVE_AQUI") return null;
         const url  = `https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${videoId}&key=${YOUTUBE_API_KEY}`;
         const resp = await fetch(url);
         const data = await resp.json();
