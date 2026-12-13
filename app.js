@@ -5,7 +5,7 @@
 
 import { db } from "./firebase-config.js";
 
-const APP_VERSAO = "20261213b";
+const APP_VERSAO = "20261213c";
 console.log("Sonoplastia versão", APP_VERSAO);
 document.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("versao-app");
@@ -245,81 +245,67 @@ function _renderizarLista(container, itens) {
     card.dataset.tipo = item.tipo;
     card.dataset.id   = item.id;
 
-    const badgeClass = {
-      youtube: "badge-youtube",
-      audio:   "badge-audio",
-      video:   "badge-video",
-    }[item.tipo] || "";
-
-    const badgeLabel = {
-      youtube: "▶ YouTube",
-      audio:   "♪ Áudio",
-      video:   "◼ Vídeo",
+    const tipoLabel = {
+      youtube: "YouTube",
+      audio:   "Áudio",
+      video:   "Vídeo",
     }[item.tipo] || item.tipo;
-
-    const statusLabel = {
-      parado:    "Parado",
-      preparado: "Preparado na tela",
-      tocando:   "Tocando ao vivo",
-    }[item.status] || item.status;
 
     const isFavorito  = _favoritosIds.has(item.id);
     const isTocando   = item.status === "tocando";
     const isPreparado = item.status === "preparado";
 
+    const _svg = (p, s = 17) =>
+      `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+    const icStar  = _svg('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>');
+    const icBack  = _svg('<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>');
+    const icTrash = _svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>');
+    const icCheck = _svg('<circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/>', 16);
+    const icPlay  = _svg('<polygon points="6 3 20 12 6 21 6 3"/>', 16);
+    const icPause = _svg('<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>', 16);
+
+    const chip = isTocando
+      ? '<span class="item-chip item-chip--tocando">Tocando</span>'
+      : isPreparado
+        ? '<span class="item-chip item-chip--preparado">Preparado</span>'
+        : "";
+
     card.innerHTML = `
+      <span class="item-grip" aria-hidden="true">⋮⋮</span>
       <div class="item-ordem">${index + 1}</div>
 
       <div class="item-info">
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-          <button
-            class="btn btn-xs"
-            title="${isFavorito ? 'Remover dos favoritos' : 'Salvar nos favoritos'}"
-            style="color:${isFavorito ? 'var(--amber)' : 'var(--text-dim)'}; border-color:${isFavorito ? 'var(--amber)' : 'var(--border)'}; padding:2px 8px; font-size:12px;"
-            onclick="salvarFavorito('${item.id}')"
-          >${isFavorito ? '★' : '☆'}</button>
-          <div class="item-titulo">${_escapeHtml(item.titulo)}</div>
-        </div>
+        <div class="item-titulo">${_escapeHtml(item.titulo)}</div>
         <div class="item-meta">
-          <span class="item-badge ${badgeClass}">${badgeLabel}</span>
-          <span class="item-status-text">${statusLabel}</span>
+          <span class="item-tipo">${tipoLabel}</span>
+          ${chip}
         </div>
-        <div class="live-badge"><span class="live-dot"></span> AO VIVO</div>
       </div>
 
       <div class="item-actions">
         <button
-          class="btn btn-sm ${isPreparado || isTocando ? 'btn-amber' : ''}"
-          onclick="prepararItem('${item.id}')"
-          ${isPreparado ? 'disabled title="Já preparado"' : ''}
-        >
-          📺 Preparar
-        </button>
+          class="ui-iconbtn ${isFavorito ? "on" : ""}"
+          title="${isFavorito ? "Remover dos favoritos" : "Salvar nos favoritos"}"
+          onclick="salvarFavorito('${item.id}')"
+        >${icStar}</button>
 
         <button
-          class="btn btn-sm ${isTocando ? 'btn-danger' : 'btn-green'}"
-          onclick="togglePlay('${item.id}', '${item.status}')"
-        >
-          ${isTocando ? "⏸ Pausar" : "▶ Play"}
-        </button>
-
-        ${isTocando || isPreparado ? `
-        <button
-          class="btn btn-xs"
+          class="ui-iconbtn ${isTocando || isPreparado ? "" : "oculto"}"
           title="Reiniciar do início"
-          style="color:var(--text-muted); border-color:var(--border);"
           onclick="reiniciarItem('${item.id}')"
-        >
-          ⏮ Início
-        </button>` : ''}
+        >${icBack}</button>
+
+        ${!isTocando && !isPreparado ? `
+        <button class="ui-btn ui-btn--sm" title="Mostrar na tela sem tocar" onclick="prepararItem('${item.id}')">
+          ${icCheck}Preparar
+        </button>` : ""}
 
         <button
-          class="btn btn-xs"
-          style="color:var(--red); border-color:var(--red);"
-          onclick="removerItem('${item.id}')"
-        >
-          🗑
-        </button>
+          class="ui-btn ui-btn--sm ${isTocando ? "ui-btn--danger-o" : "ui-btn--primary"}"
+          onclick="togglePlay('${item.id}', '${item.status}')"
+        >${isTocando ? icPause + "Pausar" : icPlay + "Play"}</button>
+
+        <button class="ui-iconbtn ui-iconbtn--del" title="Remover" onclick="removerItem('${item.id}')">${icTrash}</button>
       </div>`;
 
     container.appendChild(card);
