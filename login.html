@@ -4,34 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sonoplastia — Entrar</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#09090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css?v=20261213d" />
 
   <style>
-    :root {
-      --bg-deep:      #09090f;
-      --bg-card:      #16161f;
-      --border:       #2a2a3a;
-      --border-glow:  #3d3d5c;
-      --text:         #e8e8f0;
-      --text-muted:   #6b6b88;
-      --text-dim:     #3a3a55;
-      --accent:       #7c6af7;
-      --accent-dim:   #3e3578;
-      --accent-glow:  rgba(124,106,247,0.25);
-      --green:        #3ecf8e;
-      --red:          #f04a5a;
-      --radius:       10px;
-      --font-mono:    'JetBrains Mono', monospace;
-      --font-display: 'Syne', sans-serif;
-    }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg-deep);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font-family: var(--ui-font);
+      font-size: 15px;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -39,173 +26,80 @@
       padding: 20px;
     }
 
-    /* Grade de ruído sutil no fundo */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
-
     .login-card {
-      position: relative;
-      z-index: 1;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 36px;
       width: 100%;
       max-width: 420px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-line);
+      border-radius: 16px;
+      padding: 36px 28px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
-    /* Brilho sutil no topo do card */
-    .login-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 60%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    }
+    .login-card .ui-logo { width: 64px; height: 64px; border-radius: 16px; }
 
-    /* Logo / ícone */
-    .login-icon {
-      width: 64px;
-      height: 64px;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      box-shadow: 0 0 32px var(--accent-glow);
-    }
-
-    /* Título */
-    .login-titulo {
-      text-align: center;
-    }
-
+    .login-titulo { text-align: center; }
     .login-titulo h1 {
-      font-family: var(--font-display);
-      font-size: 22px;
+      font-family: 'Syne', var(--ui-font);
+      font-size: 26px;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      letter-spacing: .01em;
       margin-bottom: 6px;
     }
+    .login-titulo p { font-size: 14px; color: var(--ui-muted); line-height: 1.6; max-width: 290px; margin: 0 auto; }
 
-    .login-titulo p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 280px;
-      margin: 0 auto;
-    }
+    .login-form { width: 100%; display: flex; flex-direction: column; gap: 14px; }
 
-    /* Formulário */
-    .login-form {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .form-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      display: block;
-    }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--ui-muted); margin-bottom: 6px; }
 
     .form-input {
       width: 100%;
-      padding: 12px 16px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.1em;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      height: var(--ui-h-lg);
+      padding: 0 16px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-line2);
+      border-radius: var(--ui-radius);
+      color: var(--ui-text);
+      font: 500 17px/1 var(--ui-font);
+      letter-spacing: .02em;
       text-align: center;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
     }
+    .form-input:focus { border-color: var(--ui-accent); box-shadow: 0 0 0 3px rgba(124,106,247,.22); }
+    .form-input::placeholder { color: var(--ui-dim); font-weight: 400; letter-spacing: 0; }
 
-    .form-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
+    .btn-entrar { width: 100%; }
+    .btn-entrar:disabled { opacity: .6; cursor: not-allowed; }
 
-    .form-input::placeholder {
-      color: var(--text-dim);
-      letter-spacing: 0.05em;
-    }
-
-    /* Botão entrar */
-    .btn-entrar {
-      width: 100%;
-      padding: 13px;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.15s, box-shadow 0.15s;
-      margin-top: 4px;
-    }
-
-    .btn-entrar:hover {
-      background: var(--accent);
-      box-shadow: 0 0 24px var(--accent-glow);
-    }
-
-    .btn-entrar:active { transform: scale(0.98); }
-
-    /* Mensagem de erro */
     .erro-msg {
       display: none;
-      font-size: 11px;
-      color: var(--red);
+      font-size: 13px;
+      color: var(--ui-red);
       text-align: center;
-      padding: 8px 12px;
-      background: rgba(240,74,90,0.1);
-      border: 1px solid rgba(240,74,90,0.3);
-      border-radius: 6px;
+      padding: 10px 12px;
+      background: rgba(240,74,90,.1);
+      border: 1px solid rgba(240,74,90,.3);
+      border-radius: var(--ui-radius);
     }
-
     .erro-msg.visivel { display: block; }
 
-    /* Dica de segurança */
     .login-dica {
-      font-size: 11px;
-      color: var(--text-dim);
-      text-align: center;
-      line-height: 1.6;
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13px; color: var(--ui-dim); line-height: 1.6;
+      text-align: left;
     }
+    .login-dica svg { flex: none; margin-top: 3px; }
   </style>
 </head>
 <body>
 
   <div class="login-card">
 
-    <div class="login-icon">🎛️</div>
+    <div class="ui-logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
 
     <div class="login-titulo">
       <h1>Sonoplastia</h1>
@@ -214,7 +108,7 @@
 
     <div class="login-form">
       <div>
-        <label class="form-label">Código da Sala</label>
+        <label class="form-label" for="input-codigo">Código da sala</label>
         <input
           class="form-input"
           type="text"
@@ -227,18 +121,14 @@
         />
       </div>
 
-      <div class="erro-msg" id="erro-msg">
-        ⚠️ Digite um código de sala válido.
-      </div>
+      <div class="erro-msg" id="erro-msg">Digite um código de sala válido.</div>
 
-      <button class="btn-entrar" onclick="entrar()">
-        Entrar →
-      </button>
+      <button class="ui-btn ui-btn--primary ui-btn--lg btn-entrar" onclick="entrar()">Entrar</button>
     </div>
 
     <p class="login-dica">
-      🔒 Apenas quem tem o código acessa esta sala.<br>
-      Cada igreja usa seu próprio código exclusivo.
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Apenas quem tem o código acessa esta sala. Cada igreja usa seu próprio código exclusivo.</span>
     </p>
 
   </div>
@@ -259,7 +149,7 @@
       const codigo  = input.value.trim().toLowerCase().replace(/\s+/g, "-");
 
       if (!codigo || codigo.length < 3) {
-        erroEl.textContent = "⚠️ Digite um código de sala válido.";
+        erroEl.textContent = "Digite um código de sala válido.";
         erroEl.classList.add("visivel");
         input.focus();
         return;
@@ -275,18 +165,18 @@
         const salaSnap = await getDoc(salaRef);
 
         if (!salaSnap.exists()) {
-          erroEl.textContent = "⚠️ Código inválido. Verifique com o administrador.";
+          erroEl.textContent = "Código inválido. Verifique com o administrador.";
           erroEl.classList.add("visivel");
-          btnEl.textContent = "Entrar →";
+          btnEl.textContent = "Entrar";
           btnEl.disabled    = false;
           input.focus();
           return;
         }
 
         if (!salaSnap.data().ativa) {
-          erroEl.textContent = "⚠️ Esta sala está desativada. Contate o administrador.";
+          erroEl.textContent = "Esta sala está desativada. Contate o administrador.";
           erroEl.classList.add("visivel");
-          btnEl.textContent = "Entrar →";
+          btnEl.textContent = "Entrar";
           btnEl.disabled    = false;
           return;
         }
@@ -298,9 +188,9 @@
 
       } catch (e) {
         console.error(e);
-        erroEl.textContent = "⚠️ Erro ao verificar. Tente novamente.";
+        erroEl.textContent = "Erro ao verificar. Tente novamente.";
         erroEl.classList.add("visivel");
-        btnEl.textContent = "Entrar →";
+        btnEl.textContent = "Entrar";
         btnEl.disabled    = false;
       }
     };
