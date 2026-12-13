@@ -4,489 +4,209 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Planejamento do Culto</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#09090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css?v=20261213d" />
 
   <style>
-    :root {
-      --bg-deep:     #09090f;
-      --bg-card:     #16161f;
-      --bg-card-alt: #1c1c28;
-      --border:      #2a2a3a;
-      --border-glow: #3d3d5c;
-      --text:        #e8e8f0;
-      --text-muted:  #6b6b88;
-      --text-dim:    #3a3a55;
-      --accent:      #7c6af7;
-      --accent-dim:  #3e3578;
-      --accent-glow: rgba(124,106,247,0.2);
-      --green:       #3ecf8e;
-      --green-dim:   #1a5c40;
-      --red:         #f04a5a;
-      --amber:       #f5a623;
-      --radius:      10px;
-      --font-mono:   'JetBrains Mono', monospace;
-      --font-display:'Syne', sans-serif;
-    }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg-deep);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font-family: var(--ui-font);
+      font-size: 15px;
+      line-height: 1.5;
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
-    /* ── Header ── */
+    /* ── Cabeçalho ── */
     .header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 20px;
+      background: var(--ui-panel);
+      border-bottom: 1px solid var(--ui-line);
+      padding: 22px 16px 20px;
       text-align: center;
-      position: relative;
     }
-
-    .header::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 40%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    }
-
-    .header-icon { font-size: 32px; margin-bottom: 8px; }
-
+    .header .ui-logo { margin: 0 auto 12px; }
     .header-titulo {
-      font-family: var(--font-display);
-      font-size: 20px;
+      font-family: 'Syne', var(--ui-font);
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
+      letter-spacing: .01em;
+      line-height: 1.2;
     }
-
-    .header-data {
-      font-size: 12px;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-    }
-
-    .header-sala {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .header-data { margin-top: 6px; font-size: 14px; font-weight: 600; color: #cfc8ff; }
+    .header-sala { margin-top: 10px; }
 
     /* ── Conteúdo ── */
     .content {
       max-width: 520px;
       margin: 0 auto;
-      padding: 24px 16px;
+      padding: 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
 
-    /* ── Card de instruções ── */
-    .instrucoes-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    .card {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-line);
+      border-radius: 14px;
       padding: 18px;
     }
-
-    .instrucoes-titulo {
-      font-family: var(--font-display);
+    .card-titulo {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .passo {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .passo:last-child { margin-bottom: 0; }
-
-    .passo-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .passo-texto {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      padding-top: 3px;
-    }
-
-    .passo-texto strong { color: var(--text); }
-
-    /* ── Versículo ── */
-    .versiculo-card {
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      text-align: center;
-    }
-
-    .versiculo-texto {
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.7;
-      font-style: italic;
-      margin-bottom: 6px;
-    }
-
-    .versiculo-ref {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    /* ── Formulário ── */
-    .form-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .form-titulo {
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 11px 14px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .form-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .form-input::placeholder { color: var(--text-dim); }
-
-    .form-hint {
-      font-size: 10px;
-      color: var(--text-dim);
-      margin-top: -4px;
-    }
-
-    .btn-adicionar {
-      width: 100%;
-      padding: 13px;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.15s, box-shadow 0.15s;
-      margin-top: 4px;
-    }
-
-    .btn-adicionar:hover {
-      background: var(--accent);
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-
-    .btn-adicionar:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* ── Preview do vídeo ── */
-    .preview-card {
-      display: none;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 12px;
-      flex-direction: row;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .preview-card.visivel { display: flex; }
-
-    .preview-thumb {
-      width: 80px;
-      height: 56px;
-      border-radius: 6px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: var(--bg-deep);
-    }
-
-    .preview-info { flex: 1; overflow: hidden; }
-
-    .preview-titulo {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 4px;
-    }
-
-    .preview-canal {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    /* ── Lista de músicas ── */
-    .lista-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    .lista-titulo {
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--ui-muted);
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    .lista-count {
-      background: var(--accent-dim);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 8px;
-    }
-
-    .musica-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .musica-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .musica-item:first-child { padding-top: 0; }
-
-    .musica-thumb {
-      width: 56px;
-      height: 40px;
-      border-radius: 4px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: var(--bg-deep);
-    }
-
-    .musica-info { flex: 1; overflow: hidden; }
-
-    .musica-titulo {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .musica-meta {
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .musica-nome {
-      font-size: 10px;
-      color: var(--accent);
-      margin-top: 2px;
-    }
-
-    .btn-excluir-musica {
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text-muted);
-      font-size: 14px;
-      padding: 4px 8px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.15s;
-    }
-
-    .btn-excluir-musica:hover {
-      border-color: var(--red);
-      color: var(--red);
-      background: rgba(240,74,90,0.1);
-    }
-
-    .lista-vazia {
+    /* ── Versículo ── */
+    .versiculo-card {
+      background: var(--ui-accent-d);
+      border: 1px solid rgba(124,106,247,.55);
+      border-radius: 14px;
+      padding: 20px 18px;
       text-align: center;
-      color: var(--text-dim);
-      font-style: italic;
-      padding: 20px 0;
-      font-size: 12px;
     }
+    .versiculo-texto { font-size: 16px; line-height: 1.6; font-style: italic; margin-bottom: 8px; }
+    .versiculo-ref { font-size: 13px; font-weight: 700; color: #cfc8ff; letter-spacing: .04em; }
+    .versiculo-msg { margin-top: 14px; font-size: 14px; color: rgba(232,232,240,.75); line-height: 1.7; }
+
+    /* ── Passos ── */
+    .passo { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .passo:last-child { margin-bottom: 0; }
+    .passo-num {
+      width: 28px; height: 28px; flex: none;
+      border-radius: 50%;
+      background: var(--ui-accent-d);
+      border: 1px solid var(--ui-accent);
+      color: #cfc8ff;
+      font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .passo-texto { font-size: 14px; color: var(--ui-muted); line-height: 1.6; padding-top: 3px; }
+    .passo-texto strong { color: var(--ui-text); font-weight: 600; }
+
+    /* ── Formulário ── */
+    .form-card { display: flex; flex-direction: column; gap: 12px; }
+    .form-card .card-titulo { margin-bottom: 2px; }
+
+    .atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .atalhos .ui-btn {
+      height: auto; min-height: 60px; padding: 10px 12px;
+      flex-direction: column; gap: 4px; white-space: normal; text-align: center;
+    }
+    .atalhos .ui-btn span.l { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .atalhos .ui-btn small { font-size: 11px; font-weight: 500; color: var(--ui-muted); }
+
+    .form-input {
+      width: 100%;
+      height: var(--ui-h);
+      padding: 0 14px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-line2);
+      border-radius: var(--ui-radius);
+      color: var(--ui-text);
+      font: 400 16px/1 var(--ui-font);   /* 16px evita o zoom automático no celular */
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .form-input:focus { border-color: var(--ui-accent); box-shadow: 0 0 0 3px rgba(124,106,247,.22); }
+    .form-input::placeholder { color: var(--ui-dim); }
+    .form-hint { font-size: 12px; color: var(--ui-dim); margin-top: -4px; }
+
+    #btn-adicionar { width: 100%; }
+    #btn-adicionar:disabled { opacity: .6; cursor: not-allowed; }
+
+    .erro-link {
+      display: none;
+      font-size: 13px;
+      color: var(--ui-red);
+      padding: 8px 12px;
+      background: rgba(240,74,90,.1);
+      border: 1px solid rgba(240,74,90,.3);
+      border-radius: var(--ui-radius);
+    }
+    .erro-link.visivel { display: block; }
+
+    /* ── Preview ── */
+    .preview-card {
+      display: none;
+      background: var(--ui-card2);
+      border: 1px solid rgba(124,106,247,.55);
+      border-radius: var(--ui-radius);
+      padding: 10px;
+      gap: 12px;
+      align-items: center;
+    }
+    .preview-card.visivel { display: flex; }
+    .preview-thumb { width: 88px; height: 56px; border-radius: 8px; object-fit: cover; flex: none; background: var(--ui-bg); }
+    .preview-info { flex: 1; min-width: 0; }
+    .preview-titulo { font-size: 14px; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .preview-canal { font-size: 12px; color: var(--ui-muted); margin-top: 2px; }
+
+    /* ── Lista ── */
+    .lista-count {
+      background: var(--ui-accent-d);
+      color: #cfc8ff;
+      border-radius: 99px;
+      font-size: 12px; font-weight: 700;
+      padding: 2px 10px;
+      letter-spacing: 0;
+    }
+    .musica-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--ui-line);
+    }
+    .musica-item:first-child { padding-top: 0; }
+    .musica-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .musica-thumb { width: 64px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; background: var(--ui-bg); }
+    .musica-info { flex: 1; min-width: 0; }
+    .musica-titulo { font-size: 14px; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; }
+    .musica-meta { font-size: 12px; color: var(--ui-muted); margin-top: 2px; }
+    .musica-nome { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #cfc8ff; margin-top: 3px; }
+    .lista-vazia { text-align: center; color: var(--ui-dim); padding: 20px 0; font-size: 14px; }
+    .loading { text-align: center; color: var(--ui-muted); padding: 32px 16px; font-size: 14px; }
 
     /* ── Toast ── */
     #toast-container {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 90%;
-      max-width: 400px;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 9999; display: flex; flex-direction: column; gap: 8px;
+      width: 92%; max-width: 400px;
     }
-
     .toast {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-glow);
-      border-radius: 8px;
+      background: var(--ui-card2);
+      border: 1px solid var(--ui-line2);
+      border-radius: var(--ui-radius);
       padding: 12px 16px;
-      font-size: 12px;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: toast-in 0.25s ease;
+      font-size: 14px;
+      animation: toast-in .25s ease;
     }
-
-    .toast.success { border-left: 3px solid var(--green); }
-    .toast.error   { border-left: 3px solid var(--red); }
-    .toast.info    { border-left: 3px solid var(--accent); }
-
-    @keyframes toast-in {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Botões de atalho ── */
-    .btn-atalho {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      text-align: left;
-    }
-
-    .btn-atalho:hover {
-      border-color: var(--accent);
-      background: var(--bg-card-alt);
-    }
-
-    .btn-atalho-icone {
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .btn-atalho-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .btn-atalho-label small {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    /* Loading */
-    .loading {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 40px 20px;
-      font-size: 12px;
-    }
-
-    /* Erro de link inválido */
-    .erro-link {
-      display: none;
-      font-size: 11px;
-      color: var(--red);
-      padding: 6px 10px;
-      background: rgba(240,74,90,0.1);
-      border: 1px solid rgba(240,74,90,0.3);
-      border-radius: 6px;
-    }
-    .erro-link.visivel { display: block; }
+    .toast.success { border-left: 3px solid var(--ui-green); }
+    .toast.error   { border-left: 3px solid var(--ui-red); }
+    .toast.info    { border-left: 3px solid var(--ui-accent); }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Cabeçalho -->
   <div class="header">
-    <div class="header-icon">🎵</div>
-    <div class="header-titulo">Planejamento do Culto</div>
+    <div class="ui-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+    <div class="header-titulo">Planejamento do culto</div>
     <div class="header-data" id="header-data">Carregando…</div>
-    <div class="header-sala" id="header-sala"></div>
+    <div class="header-sala"><span class="ui-pill" id="header-sala"></span></div>
   </div>
 
   <!-- Conteúdo -->
@@ -497,58 +217,46 @@
       <div class="versiculo-texto" id="versiculo-texto">
         "Tudo o que fizerem, façam de todo o coração, como para o Senhor."
       </div>
-      <div class="versiculo-ref" id="versiculo-ref">— Colossenses 3:23</div>
-      <div style="margin-top:12px; font-size:12px; color:rgba(232,232,240,0.7); line-height:1.7;">
-        Deus nos dá Seu melhor todos os dias. Quando nos reunimos para adorá-Lo, Ele merece o mesmo amor e cuidado. Que cada música escolhida seja uma oferta preparada de todo o coração. 🙏
+      <div class="versiculo-ref" id="versiculo-ref">Colossenses 3:23</div>
+      <div class="versiculo-msg">
+        Deus nos dá Seu melhor todos os dias. Quando nos reunimos para adorá-Lo, Ele merece o mesmo amor e cuidado. Que cada música escolhida seja uma oferta preparada de todo o coração.
       </div>
     </div>
 
-    <!-- Instruções -->
-    <div class="instrucoes-card">
-      <div class="instrucoes-titulo">📖 Como participar</div>
+    <!-- Como participar -->
+    <div class="card">
+      <div class="card-titulo">Como participar</div>
 
       <div class="passo">
         <div class="passo-num">1</div>
-        <div class="passo-texto">
-          <strong>Abra o YouTube</strong> e encontre a música que você planeja usar no culto
-        </div>
+        <div class="passo-texto"><strong>Abra o YouTube</strong> e encontre a música que você planeja usar no culto</div>
       </div>
-
       <div class="passo">
         <div class="passo-num">2</div>
-        <div class="passo-texto">
-          Toque em <strong>Compartilhar → Copiar link</strong> no vídeo escolhido
-        </div>
+        <div class="passo-texto">Toque em <strong>Compartilhar → Copiar link</strong> no vídeo escolhido</div>
       </div>
-
       <div class="passo">
         <div class="passo-num">3</div>
-        <div class="passo-texto">
-          <strong>Cole o link aqui</strong> e adicione — o título vem automaticamente
-        </div>
+        <div class="passo-texto"><strong>Cole o link aqui</strong> e adicione — o título vem automaticamente</div>
       </div>
-
       <div class="passo">
         <div class="passo-num">4</div>
-        <div class="passo-texto">
-          Sua música aparece na lista e o <strong>sonoplasta já sabe o que preparar</strong> 🙏
-        </div>
+        <div class="passo-texto">Sua música aparece na lista e o <strong>sonoplasta já sabe o que preparar</strong></div>
       </div>
     </div>
 
     <!-- Formulário -->
-    <div class="form-card">
-      <div class="form-titulo">➕ Adicionar música</div>
+    <div class="card form-card">
+      <div class="card-titulo">Adicionar música</div>
 
-      <!-- Botões de atalho — ordem de execução -->
-      <div style="display:flex; gap:8px;">
-        <button class="btn-atalho" onclick="abrirYoutube()">
-          <span class="btn-atalho-icone">▶</span>
-          <span class="btn-atalho-label">Abrir YouTube<br><small>para buscar a música</small></span>
+      <div class="atalhos">
+        <button class="ui-btn" onclick="abrirYoutube()">
+          <span class="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>Abrir YouTube</span>
+          <small>para buscar a música</small>
         </button>
-        <button class="btn-atalho" onclick="colarLink()">
-          <span class="btn-atalho-icone">📋</span>
-          <span class="btn-atalho-label">Colar Link<br><small>do que você copiou</small></span>
+        <button class="ui-btn" onclick="colarLink()">
+          <span class="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>Colar link</span>
+          <small>do que você copiou</small>
         </button>
       </div>
 
@@ -560,7 +268,7 @@
         autocomplete="off"
       />
 
-      <div class="erro-link" id="erro-link">⚠️ Cole um link válido do YouTube.</div>
+      <div class="erro-link" id="erro-link">Cole um link válido do YouTube.</div>
 
       <!-- Preview do vídeo após colar o link -->
       <div class="preview-card" id="preview-card">
@@ -578,17 +286,17 @@
         placeholder="Seu nome (opcional)"
         autocomplete="off"
       />
-      <div class="form-hint">Identificação opcional — para o sonoplasta saber quem sugeriu</div>
+      <div class="form-hint">Identificação opcional, para o sonoplasta saber quem sugeriu</div>
 
-      <button class="btn-adicionar" id="btn-adicionar" onclick="adicionarMusica()">
-        ＋ Adicionar ao Planejamento
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="btn-adicionar" onclick="adicionarMusica()">
+        Adicionar ao planejamento
       </button>
     </div>
 
     <!-- Lista de músicas planejadas -->
-    <div class="lista-card">
-      <div class="lista-titulo">
-        <span>📋 Músicas planejadas</span>
+    <div class="card">
+      <div class="card-titulo">
+        <span>Músicas planejadas</span>
         <span class="lista-count" id="lista-count">0</span>
       </div>
       <div id="lista-musicas">
@@ -621,11 +329,10 @@
     // Valida parâmetros obrigatórios
     if (!sala || !cultoStr) {
       document.body.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;text-align:center;color:#6b6b88;font-family:monospace;">
-          <div>
-            <div style="font-size:40px;margin-bottom:16px;">⚠️</div>
-            <div style="font-size:16px;color:#e8e8f0;margin-bottom:8px;">Link inválido</div>
-            <div style="font-size:13px;">Este link de planejamento está incompleto.<br>Peça ao sonoplasta um link atualizado.</div>
+        <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;font-family:Inter,system-ui,sans-serif;">
+          <div style="max-width:340px;">
+            <div style="font-size:20px;font-weight:700;color:#e8e8f0;margin-bottom:10px;">Link inválido</div>
+            <div style="font-size:15px;line-height:1.6;color:#8a8aa6;">Este link de planejamento está incompleto.<br>Peça ao sonoplasta um link atualizado.</div>
           </div>
         </div>`;
       throw new Error("Parâmetros inválidos");
@@ -637,7 +344,7 @@
     const opts    = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
     document.getElementById("header-data").textContent =
       dataObj.toLocaleDateString("pt-BR", opts).replace(/^\w/, c => c.toUpperCase());
-    document.getElementById("header-sala").textContent = `🏛️ ${sala}`;
+    document.getElementById("header-sala").textContent = sala;
 
     // ── Referência da coleção no Firestore ──
     const colRef = collection(db, `salas/${sala}/planejamento/${cultoStr}/musicas`);
@@ -651,7 +358,7 @@
       count.textContent = snap.size;
 
       if (snap.empty) {
-        lista.innerHTML = `<div class="lista-vazia">Nenhuma música adicionada ainda.<br>Seja o primeiro! 🎵</div>`;
+        lista.innerHTML = `<div class="lista-vazia">Nenhuma música adicionada ainda.<br>Seja o primeiro a sugerir.</div>`;
         return;
       }
 
@@ -668,9 +375,9 @@
           <div class="musica-info">
             <div class="musica-titulo">${_esc(m.titulo || "Sem título")}</div>
             <div class="musica-meta">${_esc(m.canal || "")}</div>
-            ${m.nome ? `<div class="musica-nome">👤 ${_esc(m.nome)}</div>` : ""}
+            ${m.nome ? `<div class="musica-nome"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>${_esc(m.nome)}</div>` : ""}
           </div>
-          <button class="btn-excluir-musica" onclick="excluirMusica('${d.id}')" title="Remover">🗑</button>
+          <button class="ui-iconbtn ui-iconbtn--del" onclick="excluirMusica('${d.id}')" title="Remover"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
         `;
         lista.appendChild(item);
       });
@@ -751,12 +458,12 @@
         linkEl.value = "";
         nomeEl.value = "";
         document.getElementById("preview-card").classList.remove("visivel");
-        showToast("Música adicionada! 🎵", "success");
+        showToast("Música adicionada.", "success");
       } catch (e) {
         console.error(e);
         showToast("Erro ao salvar. Tente novamente.", "error");
       } finally {
-        btnEl.textContent = "＋ Adicionar ao Planejamento";
+        btnEl.textContent = "Adicionar ao planejamento";
         btnEl.disabled    = false;
       }
     };
@@ -795,7 +502,7 @@
           } else {
             previewTit.textContent = "Vídeo encontrado";
           }
-          showToast("Link colado! ✅", "success");
+          showToast("Link colado.", "success");
         } else {
           showToast("Link colado!", "info");
         }
@@ -821,10 +528,9 @@
 
     window.showToast = (msg, tipo = "info") => {
       const container = document.getElementById("toast-container");
-      const icons = { success: "✅", error: "❌", info: "ℹ️" };
       const toast = document.createElement("div");
       toast.className = `toast ${tipo}`;
-      toast.innerHTML = `<span>${icons[tipo]}</span><span>${msg}</span>`;
+      toast.textContent = msg;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = "0";
