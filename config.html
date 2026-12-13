@@ -4,377 +4,207 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sonoplastia — Configurações</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#09090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css?v=20261213d" />
 
   <style>
-    :root {
-      --bg-deep:    #09090f;
-      --bg-panel:   #111118;
-      --bg-card:    #16161f;
-      --border:     #2a2a3a;
-      --text:       #e8e8f0;
-      --text-muted: #6b6b88;
-      --accent:     #7c6af7;
-      --accent-dim: #3e3578;
-      --accent-glow:rgba(124,106,247,0.2);
-      --green:      #3ecf8e;
-      --green-dim:  #1a5c40;
-      --red:        #f04a5a;
-      --amber:      #f5a623;
-      --radius:     10px;
-      --font-mono:  'JetBrains Mono', monospace;
-      --font-display:'Syne', sans-serif;
-    }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg-deep);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font-family: var(--ui-font);
+      font-size: 15px;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* ── Topbar ── */
-    .topbar {
+    /* ── Topo ── */
+    .cfg-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 24px;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
+      gap: 12px 16px;
+      flex-wrap: wrap;
+      padding: 12px 24px;
+      background: var(--ui-panel);
+      border-bottom: 1px solid var(--ui-line);
     }
+    .cfg-brand { display: flex; align-items: center; gap: 14px; }
+    .cfg-brand-sub { font-size: 12px; color: var(--ui-muted); margin-top: 2px; }
+    .cfg-acoes { display: flex; align-items: center; gap: 10px; }
 
-    .brand {
+    /* ── Conteúdo ── */
+    .content {
+      flex: 1;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 28px;
     }
 
-    .brand-icon {
-      width: 34px; height: 34px;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px;
-    }
-
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
       text-transform: uppercase;
+      color: var(--ui-muted);
+      margin-bottom: 12px;
     }
 
-    .brand-sub {
-      font-size: 10px;
-      color: var(--text-muted);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .btn-voltar {
+    /* ── Status ── */
+    .status-bar {
       display: inline-flex;
+      align-self: flex-start;
       align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: none;
-      transition: border-color 0.15s;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-line);
+      border-radius: 99px;
+      font-size: 13px;
+      color: var(--ui-muted);
     }
-    .btn-voltar:hover { border-color: var(--accent); }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ui-dim); flex: none; }
+    .status-dot.online { background: var(--ui-green); box-shadow: 0 0 8px var(--ui-green); }
+
+    /* ── Modos ── */
+    .modos { display: flex; flex-direction: column; gap: 10px; }
+    .modo-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-line);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .modo-card:hover { border-color: var(--ui-line2); background: var(--ui-card2); }
+    .modo-card.ativo {
+      border-color: var(--ui-green);
+      background: rgba(62,207,142,.06);
+    }
+    .modo-icone {
+      flex: none;
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius);
+      color: var(--ui-muted);
+    }
+    .modo-card.ativo .modo-icone {
+      color: var(--ui-green);
+      border-color: rgba(62,207,142,.55);
+      background: rgba(62,207,142,.12);
+    }
+    .modo-info { flex: 1; min-width: 0; padding-right: 64px; }
+    .modo-nome { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .modo-desc { font-size: 14px; color: var(--ui-muted); line-height: 1.6; }
+    .modo-desc strong { display: block; margin-top: 4px; color: var(--ui-text); font-weight: 600; }
+
+    .modo-badge {
+      display: none;
+      position: absolute;
+      top: 14px; right: 14px;
+      align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600;
+      color: var(--ui-green);
+      background: rgba(62,207,142,.12);
+      border: 1px solid rgba(62,207,142,.45);
+      padding: 3px 10px 3px 8px;
+      border-radius: 99px;
+    }
+    .modo-badge svg { width: 14px; height: 14px; }
+    .modo-card.ativo .modo-badge { display: inline-flex; }
 
     /* ── Categorias ── */
     .categoria-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      gap: 8px;
+      min-height: 52px;
+      padding: 6px 8px 6px 16px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius);
       margin-bottom: 8px;
-      transition: border-color 0.15s;
     }
-    .categoria-item:hover { border-color: var(--border-glow); }
-
-    .categoria-nome {
-      flex: 1;
-      font-size: 13px;
-      color: var(--text);
-    }
-
-    .categoria-input {
-      flex: 1;
-      background: var(--bg-deep);
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      padding: 4px 10px;
+    .categoria-nome { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+    .categoria-input, #nova-cat-input {
+      flex: 1; min-width: 0;
+      height: var(--ui-h);
+      padding: 0 14px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-line2);
+      border-radius: var(--ui-radius);
+      color: var(--ui-text);
+      font: 400 16px/1 var(--ui-font);
       outline: none;
+      transition: border-color .15s, box-shadow .15s;
     }
-
-    .btn-cat {
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: all 0.15s;
-      border: 1px solid var(--border);
-      background: var(--bg-card-alt);
-      color: var(--text-muted);
-    }
-    .btn-cat:hover { border-color: var(--accent); color: var(--text); }
-    .btn-cat.danger { border-color: var(--red); color: var(--red); }
-    .btn-cat.danger:hover { background: rgba(240,74,90,0.15); }
-    .btn-cat.save { border-color: var(--green); color: var(--green); }
-    .btn-cat.save:hover { background: rgba(62,207,142,0.15); }
-
-    .nova-categoria-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .nova-categoria-row input {
-      flex: 1;
-      padding: 9px 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    .nova-categoria-row input:focus { border-color: var(--accent); }
-
-    .btn-add-cat {
-      padding: 9px 16px;
-      background: var(--green-dim);
-      border: 1px solid var(--green);
-      border-radius: var(--radius);
-      color: var(--green);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-    .btn-add-cat:hover { background: var(--green); color: #000; }
-
-    /* ── Conteúdo ── */
-    .content {
-      flex: 1;
-      max-width: 600px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 32px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-title::before {
-      content: '';
-      display: block;
-      width: 14px; height: 1px;
-      background: var(--border);
-    }
-
-    /* ── Cards de modo ── */
-    .modo-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      position: relative;
-    }
-
-    .modo-card:hover {
-      border-color: var(--accent);
-      background: #1a1a26;
-    }
-
-    /* Estado ativo */
-    .modo-card.ativo {
-      border-color: var(--green);
-      background: #0f1f18;
-      box-shadow: 0 0 0 1px var(--green-dim), inset 0 0 30px rgba(62,207,142,0.05);
-    }
-
-    .modo-icone {
-      font-size: 28px;
-      flex-shrink: 0;
-      width: 48px;
-      height: 48px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modo-card.ativo .modo-icone {
-      border-color: var(--green);
-      background: var(--green-dim);
-    }
-
-    .modo-info { flex: 1; }
-
-    .modo-nome {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .modo-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* Badge ATIVO */
-    .modo-badge {
-      display: none;
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--green);
-      background: var(--green-dim);
-      border: 1px solid var(--green);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .modo-card.ativo .modo-badge { display: block; }
-
-    /* ── Status do Firebase ── */
-    .status-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .status-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .status-dot.online {
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.4; }
-    }
+    .categoria-input { border-color: var(--ui-accent); }
+    .categoria-input:focus, #nova-cat-input:focus { border-color: var(--ui-accent); box-shadow: 0 0 0 3px rgba(124,106,247,.22); }
+    #nova-cat-input::placeholder { color: var(--ui-dim); }
+    .cat-vazia { color: var(--ui-dim); font-size: 14px; padding: 8px 0 16px; }
+    .nova-categoria-row { display: flex; gap: 10px; margin-top: 4px; }
 
     /* ── Toast ── */
     #toast-container {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+      display: flex; flex-direction: column; gap: 8px;
     }
-
     .toast {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--ui-card2);
+      border: 1px solid var(--ui-line2);
+      border-radius: var(--ui-radius);
       padding: 12px 16px;
-      font-size: 12px;
-      color: var(--text);
+      font-size: 14px;
       min-width: 220px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: toast-in 0.25s ease;
+      animation: toast-in .25s ease;
     }
+    .toast.success { border-left: 3px solid var(--ui-green); }
+    .toast.error   { border-left: 3px solid var(--ui-red); }
+    .toast.info    { border-left: 3px solid var(--ui-accent); }
+    @keyframes toast-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
 
-    .toast.success { border-left: 3px solid var(--green); }
-    .toast.error   { border-left: 3px solid var(--red); }
-    .toast.info    { border-left: 3px solid var(--accent); }
-
-    @keyframes toast-in {
-      from { opacity: 0; transform: translateX(20px); }
-      to   { opacity: 1; transform: translateX(0); }
+    @media (max-width: 640px) {
+      .cfg-top { padding: 12px 16px; }
+      .cfg-acoes { width: 100%; }
+      .cfg-acoes .ui-btn { flex: 1; min-width: 0; padding: 0 10px; font-size: 13px; gap: 6px; }
+      #toast-container { left: 16px; right: 16px; bottom: 16px; }
+      .modo-info { padding-right: 0; }
+      .modo-card.ativo .modo-nome { padding-right: 78px; }
+      .modo-badge { top: 12px; right: 12px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Topbar -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">⚙️</div>
+  <!-- Topo -->
+  <header class="cfg-top">
+    <div class="cfg-brand">
+      <div class="ui-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
       <div>
-        <div class="brand-title">Sonoplastia</div>
-        <div class="brand-sub">Configurações</div>
+        <div class="ui-brand-name">Sonoplastia</div>
+        <div class="cfg-brand-sub">Configurações</div>
       </div>
     </div>
-    <a href="index.html" class="btn-voltar">← Voltar ao Painel</a>
-    <button class="btn-voltar" onclick="sair()" style="color:var(--red,#f04a5a); border-color:var(--red,#f04a5a);">
-      ✕ Sair da Sala
-    </button>
+    <div class="cfg-acoes">
+      <a href="index.html" class="ui-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Voltar ao painel</span></a>
+      <button class="ui-btn ui-btn--danger-o" onclick="sair()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sair da sala</span></button>
+    </div>
   </header>
 
   <!-- Conteúdo -->
@@ -383,73 +213,53 @@
     <!-- Status Firebase -->
     <div class="status-bar">
       <div class="status-dot" id="status-dot"></div>
-      <span id="status-label">Conectando ao Firebase…</span>
+      <span id="status-label">Conectando…</span>
     </div>
 
-    <!-- Seção: Modo de Operação -->
+    <!-- Modo de operação -->
     <div>
-      <div class="section-title">🎛️ Modo de Operação</div>
-
-      <!-- Modo 1: Controle Remoto -->
+      <div class="section-title">Modo de operação</div>
+      <div class="modos">
       <div class="modo-card" id="modo-remoto" onclick="selecionarModo('remoto')">
-        <div class="modo-icone">📱</div>
+        <div class="modo-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
         <div class="modo-info">
-          <div class="modo-nome">Controle Remoto</div>
-          <div class="modo-desc">
-            O celular controla o app via internet.<br>
-            O computador fica fixo com a tela de projeção aberta.<br>
-            <strong style="color:#e8e8f0">Clicar em Play não abre nenhuma janela</strong> — só envia o comando.
-          </div>
+          <div class="modo-nome">Controle remoto</div>
+          <div class="modo-desc">O celular controla o app via internet. O computador fica fixo com a tela de projeção aberta.<br><strong>Clicar em Play não abre nenhuma janela, só envia o comando.</strong></div>
         </div>
-        <span class="modo-badge">ATIVO</span>
+        <span class="modo-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ativo</span>
       </div>
-
-      <div style="height:10px"></div>
-
-      <!-- Modo 2: Tela Estendida -->
       <div class="modo-card" id="modo-estendida" onclick="selecionarModo('estendida')">
-        <div class="modo-icone">🖥️</div>
+        <div class="modo-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <div class="modo-info">
-          <div class="modo-nome">Tela Estendida</div>
-          <div class="modo-desc">
-            Computador com 2 monitores (ou HDMI/VGA).<br>
-            Painel em um monitor, projeção no outro.<br>
-            <strong style="color:#e8e8f0">Botão "Abrir Projetor" abre manualmente</strong> para arrastar ao segundo monitor.
-          </div>
+          <div class="modo-nome">Tela estendida</div>
+          <div class="modo-desc">Computador com 2 monitores (ou HDMI/VGA). Painel em um monitor, projeção no outro.<br><strong>O botão "Abrir projetor" abre a janela para você arrastar ao segundo monitor.</strong></div>
         </div>
-        <span class="modo-badge">ATIVO</span>
+        <span class="modo-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ativo</span>
       </div>
-
-      <div style="height:10px"></div>
-
-      <!-- Modo 3: Tela Duplicada -->
       <div class="modo-card" id="modo-duplicada" onclick="selecionarModo('duplicada')">
-        <div class="modo-icone">📽️</div>
+        <div class="modo-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
         <div class="modo-info">
-          <div class="modo-nome">Tela Duplicada</div>
-          <div class="modo-desc">
-            Computador conectado direto ao projetor.<br>
-            <strong style="color:#e8e8f0">Ao clicar em Play</strong>, a tela de projeção abre automaticamente em tela cheia.<br>
-            Quando o vídeo termina, a janela fecha e o computador fica livre.
-          </div>
+          <div class="modo-nome">Tela duplicada</div>
+          <div class="modo-desc">Computador conectado direto ao projetor. Quando o vídeo termina, a janela fecha e o computador fica livre.<br><strong>Ao clicar em Play, a projeção abre sozinha em tela cheia.</strong></div>
         </div>
-        <span class="modo-badge">ATIVO</span>
+        <span class="modo-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ativo</span>
+      </div>
       </div>
     </div>
 
-    <!-- Seção: Categorias do Roteiro -->
+    <!-- Categorias -->
     <div>
-      <div class="section-title">🏷️ Categorias do Roteiro</div>
+      <div class="section-title">Categorias do roteiro</div>
 
-      <!-- Lista de categorias -->
       <div id="lista-categorias"></div>
 
-      <!-- Adicionar nova categoria -->
       <div class="nova-categoria-row">
         <input type="text" id="nova-cat-input" placeholder="Nova categoria…" />
-        <button class="btn-add-cat" onclick="adicionarCategoria()">＋ Adicionar</button>
+        <button class="ui-btn ui-btn--primary" onclick="adicionarCategoria()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Adicionar</span></button>
       </div>
     </div>
+
+  </div>
 
   <div id="toast-container"></div>
 
@@ -484,7 +294,7 @@
     // ── Escuta config em tempo real ──
     onSnapshot(DOC_CONFIG, (snap) => {
       statusDot.classList.add("online");
-      statusLabel.textContent = "Firebase Conectado";
+      statusLabel.textContent = "Conectado";
 
       const modo = snap.exists() ? snap.data().modo : "estendida";
       _destacarModo(modo);
@@ -503,7 +313,7 @@
           estendida: "Tela Estendida",
           duplicada: "Tela Duplicada",
         };
-        showToast(`Modo "${nomes[modo]}" ativado!`, "success");
+        showToast(`Modo "${nomes[modo]}" ativado.`, "success");
       } catch (e) {
         console.error(e);
         showToast("Erro ao salvar configuração.", "error");
@@ -541,15 +351,15 @@
       if (!lista) return;
 
       if (_categorias.length === 0) {
-        lista.innerHTML = `<div style="font-size:12px; color:var(--text-muted); font-style:italic; padding:8px 0;">Nenhuma categoria cadastrada.</div>`;
+        lista.innerHTML = `<div class="cat-vazia">Nenhuma categoria cadastrada.</div>`;
         return;
       }
 
       lista.innerHTML = _categorias.map((cat, i) => `
         <div class="categoria-item" id="cat-item-${i}">
           <span class="categoria-nome" id="cat-nome-${i}">${_esc(cat)}</span>
-          <button class="btn-cat" onclick="editarCategoria(${i})">✏️</button>
-          <button class="btn-cat danger" onclick="excluirCategoria(${i})">🗑</button>
+          <button class="ui-iconbtn" onclick="editarCategoria(${i})" title="Editar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+          <button class="ui-iconbtn ui-iconbtn--del" onclick="excluirCategoria(${i})" title="Excluir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
         </div>
       `).join("");
     }
@@ -562,8 +372,8 @@
 
       item.innerHTML = `
         <input class="categoria-input" id="cat-edit-${i}" value="${_esc(valor)}" />
-        <button class="btn-cat save" onclick="salvarEdicao(${i})">✓ Salvar</button>
-        <button class="btn-cat" onclick="cancelarEdicao()">✕</button>
+        <button class="ui-btn ui-btn--primary ui-btn--sm" onclick="salvarEdicao(${i})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Salvar</button>
+        <button class="ui-iconbtn" onclick="cancelarEdicao()" title="Cancelar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       `;
       document.getElementById(`cat-edit-${i}`).focus();
     };
@@ -576,7 +386,7 @@
       if (!novo) { showToast("Nome não pode ser vazio.", "error"); return; }
       _categorias[i] = novo;
       await _salvarCategorias();
-      showToast("Categoria atualizada!", "success");
+      showToast("Categoria atualizada.", "success");
     };
 
     // Excluir categoria
@@ -596,7 +406,7 @@
       _categorias.push(nome);
       await _salvarCategorias();
       input.value = "";
-      showToast(`"${nome}" adicionada!`, "success");
+      showToast(`"${nome}" adicionada.`, "success");
     };
 
     // Enter para adicionar
@@ -626,10 +436,9 @@
     // ── Toast ──
     window.showToast = (msg, tipo = "info") => {
       const container = document.getElementById("toast-container");
-      const icons = { success: "✅", error: "❌", info: "ℹ️" };
       const toast = document.createElement("div");
       toast.className = `toast ${tipo}`;
-      toast.innerHTML = `<span>${icons[tipo]}</span><span>${msg}</span>`;
+      toast.textContent = msg;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = "0";
