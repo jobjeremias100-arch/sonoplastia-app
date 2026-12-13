@@ -1,0 +1,149 @@
+/* =============================================================================
+   estilo.css — visual padrão do Sonoplastia (compartilhado entre as telas)
+   Regras: 1 raio de canto, 3 alturas de botão, ícones de traço fino,
+   cor só com significado (roxo = ação principal, vermelho = parar, verde = ao vivo).
+   Etapa 1: topo do painel do operador.
+   ============================================================================= */
+
+:root {
+  --ui-bg:      #09090f;
+  --ui-panel:   #111118;
+  --ui-card:    #16161f;
+  --ui-card2:   #1c1c28;
+  --ui-line:    #2a2a3a;
+  --ui-line2:   #3d3d5c;
+  --ui-text:    #e8e8f0;
+  --ui-muted:   #8a8aa6;
+  --ui-dim:     #55557a;
+  --ui-accent:  #7c6af7;
+  --ui-accent-d:#2a2457;
+  --ui-green:   #3ecf8e;
+  --ui-red:     #f04a5a;
+
+  --ui-radius:  10px;
+  --ui-h-sm:    36px;
+  --ui-h:       44px;
+  --ui-h-lg:    52px;
+  --ui-font:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---------- Botões ---------- */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--ui-h);
+  padding: 0 16px;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-line2);
+  background: var(--ui-card);
+  color: var(--ui-text);
+  font: 600 13px/1 var(--ui-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ui-btn:hover  { background: var(--ui-card2); border-color: #5a5a85; }
+.ui-btn:active { transform: scale(.98); }
+.ui-btn svg    { flex: none; }
+
+.ui-btn--primary { background: var(--ui-accent); border-color: var(--ui-accent); color: #fff; }
+.ui-btn--primary:hover { background: #8f80ff; border-color: #8f80ff; }
+
+/* ---------- Etiqueta (pílula) ---------- */
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--ui-accent-d);
+  color: #cfc8ff;
+  font: 600 12px/1.5 var(--ui-font);
+}
+
+/* =============================================================================
+   TOPO DO PAINEL (index.html)
+   ============================================================================= */
+.topbar {
+  min-height: 71px;
+  padding: 14px 24px;
+  gap: 16px;
+  font-family: var(--ui-font);
+}
+.topbar-brand { gap: 14px; }
+
+.ui-logo {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: var(--ui-accent-d);
+  border: 1px solid var(--ui-accent);
+  color: #cfc8ff;
+  display: flex; align-items: center; justify-content: center;
+  flex: none;
+}
+.ui-brand-name {
+  font-family: 'Syne', var(--ui-font);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.2;
+  color: var(--ui-text);
+}
+.ui-brand-meta {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 4px;
+}
+.ui-ver { font-size: 11px; color: var(--ui-dim); }
+
+/* Status de conexão */
+.topbar .status-chip {
+  gap: 8px;
+  padding: 6px 12px;
+  border-color: var(--ui-line);
+  font: 500 12px/1 var(--ui-font);
+  letter-spacing: 0;
+  color: var(--ui-muted);
+}
+
+/* Botões do topo */
+.topbar-actions { gap: 10px; }
+.btn-fav-wrap   { position: relative; display: flex; }
+.btn-fav-wrap .ui-btn { flex: 1; }
+
+/* Contador dos favoritos (app.js liga/desliga a classe "visivel") */
+.ui-btn .badge-count {
+  position: static;
+  display: none;
+  align-items: center; justify-content: center;
+  min-width: 20px; height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--ui-accent);
+  color: #fff;
+  font: 700 11px/1 var(--ui-font);
+}
+.ui-btn .badge-count.visivel { display: inline-flex; }
+
+/* Painel de favoritos acompanha a altura nova do topo */
+#favoritos-painel { top: 76px; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 860px) {
+  .topbar { padding: 12px 16px; gap: 12px; }
+  .ui-ver { display: none; }
+
+  .topbar-actions { width: 100%; gap: 8px; justify-content: stretch; }
+  .topbar-actions .btn-fav-wrap { padding: 0; font-size: inherit; }
+  .topbar-actions .btn-fav-wrap,
+  .topbar-actions > .ui-btn { flex: 1; min-width: 0; }
+  .topbar-actions .ui-btn { padding: 0 10px; font-size: 12px; gap: 6px; }
+
+  /* Configurações vira só o ícone */
+  .topbar-actions > .ui-btn--icon { flex: 0 0 44px; padding: 0; }
+  .topbar-actions > .ui-btn--icon .ui-lbl { display: none; }
+
+  #favoritos-painel { top: 128px; }
+}

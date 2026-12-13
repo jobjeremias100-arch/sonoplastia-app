@@ -5,7 +5,7 @@
 
 import { db } from "./firebase-config.js";
 
-const APP_VERSAO = "20261212b";
+const APP_VERSAO = "20261213";
 console.log("Sonoplastia versão", APP_VERSAO);
 document.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("versao-app");
@@ -173,7 +173,6 @@ function _atualizarUIpelomodo(modo) {
     btn.style.display = "none";
   } else {
     btn.style.display = "";
-    btn.textContent   = "📽️  Abrir Projetor";
   }
 }
 
@@ -191,7 +190,7 @@ function _escutarRoteiro() {
     roteiroQuery,
     (snapshot) => {
       statusDot.classList.add("online");
-      statusLbl.textContent = "Firebase Conectado";
+      statusLbl.textContent = "Conectado";
 
       const itens = [];
       snapshot.forEach((d) => itens.push({ id: d.id, ...d.data() }));

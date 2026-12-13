@@ -36,7 +36,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
@@ -983,6 +983,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="estilo.css?v=20261213" />
+
   <!-- SortableJS — drag and drop sem dependências -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 </head>
@@ -995,12 +997,13 @@
     ===================================================== -->
     <header class="topbar">
       <div class="topbar-brand">
-        <div class="brand-icon">🎛️</div>
+        <div class="ui-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
         <div>
-          <div class="brand-title">Sonoplastia</div>
-          <div class="brand-subtitle">Painel do Operador</div>
-          <div id="sala-nome-display" style="font-size:10px; color:var(--accent); letter-spacing:0.08em; margin-top:1px;">—</div>
-          <div id="versao-app" style="font-size:9px; color:#6a6a88; margin-top:1px;">carregando…</div>
+          <div class="ui-brand-name">Sonoplastia</div>
+          <div class="ui-brand-meta">
+            <span class="ui-pill" id="sala-nome-display">—</span>
+            <span class="ui-ver" id="versao-app">carregando…</span>
+          </div>
         </div>
       </div>
 
@@ -1013,16 +1016,16 @@
 
       <div class="topbar-actions">
         <div class="btn-fav-wrap">
-          <button class="btn" onclick="toggleFavoritos()" id="btn-favoritos">
-            ★ &nbsp;Favoritos
+          <button class="ui-btn" onclick="toggleFavoritos()" id="btn-favoritos">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="ui-lbl">Favoritos</span>
+            <span class="badge-count" id="favoritos-count"></span>
           </button>
-          <span class="badge-count" id="favoritos-count"></span>
         </div>
-        <a href="config.html" class="btn" style="text-decoration:none;">
-          ⚙️ &nbsp;Configurações
+        <a href="config.html" class="ui-btn ui-btn--icon" title="Configurações">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span class="ui-lbl">Configurações</span>
         </a>
-        <button class="btn btn-accent" id="btn-projetor" onclick="abrirProjecao()">
-          📽️ &nbsp;Abrir Projetor
+        <button class="ui-btn ui-btn--primary" id="btn-projetor" onclick="abrirProjecao()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span class="ui-lbl">Abrir projetor</span>
         </button>
       </div>
     </header>
@@ -1239,7 +1242,7 @@
   <div id="toast-container"></div>
 
   <!-- Módulo principal da aplicação -->
-  <script type="module" src="app.js?v=20261212b"></script>
+  <script type="module" src="app.js?v=20261213"></script>
 
 </body>
 </html>
