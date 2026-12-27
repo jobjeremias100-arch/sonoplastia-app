@@ -56,6 +56,17 @@
 
     body[data-tela="preta"] #fundo-igreja { display: none; }
 
+    /* Crédito discreto: só aparece junto com a imagem da igreja */
+    #credito {
+      position: absolute;
+      right: 2vw;
+      bottom: 2vh;
+      font: 400 clamp(11px, 1.1vw, 20px) system-ui, sans-serif;
+      color: #fff;
+      opacity: 0.5;
+      text-shadow: 0 1px 3px #000;
+    }
+
     #youtube-wrapper {
       display: none;
       position: absolute;
@@ -140,7 +151,7 @@
 
   <div id="projecao-container">
 
-    <div id="fundo-igreja"></div>
+    <div id="fundo-igreja"><span id="credito">por Jeremias Brito</span></div>
     <div id="cobertura"></div>
 
     <div id="youtube-wrapper">
